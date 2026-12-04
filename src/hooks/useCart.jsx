@@ -11,6 +11,7 @@ export default function useCart() {
  queryKey:["cart"],
  queryFn:getCart,
  enabled:!!token,
+ staleTime: 1000 * 60 * 5,
   }
   )
 }

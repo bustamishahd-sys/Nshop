@@ -6,7 +6,9 @@ import Button from '@mui/material/Button';
 import { Link } from 'react-router';
 import CircularProgress from '@mui/material/CircularProgress';
 import Alert from '@mui/material/Alert';
-import CartItem from './CartItem';
+import CartItem from '../../components/Cart/CartItem';
+import CartSummary from '../../components/Cart/CartSummary';
+import Grid from '@mui/material/Grid';
 export default function Cart() {
     const token = useAuthStore((state)=>state.token);
     const {data,isPending,isError} = useCart();
@@ -37,27 +39,16 @@ export default function Cart() {
             </Box>
         )
     }
- return (
-  <Box
-    sx={{
-      display: 'grid',
-      gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' },
-      gap: 4,
-      p: 3,
-    }}
-  >
-    <Box>
-      <Typography variant="h4" sx={{ mb: 3 }}>
-        Shopping Cart
-      </Typography>
-
-      {data.items.map((item, index) => (
-        <CartItem
-          key={item.id ?? index}
-          item={item}
-        />
-      ))}
+return (
+ <Box sx={{gridTemplateColumns:'2fr 1fr',display:'grid',gap:4,mt:4}}>
+    <Box sx={{flex:'1 1 60%',mr:2}}>
+        {data.items.map((item)=>(
+            <CartItem key={item.id} item={item} />
+        ))}
     </Box>
-  </Box>
+       <Box>
+      <CartSummary totalPrice={data.cartTotal} />
+    </Box>
+    </Box>
 );
 }
