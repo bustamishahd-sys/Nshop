@@ -8,7 +8,6 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Alert from '@mui/material/Alert';
 import CartItem from '../../components/Cart/CartItem';
 import CartSummary from '../../components/Cart/CartSummary';
-import Grid from '@mui/material/Grid';
 export default function Cart() {
     const token = useAuthStore((state)=>state.token);
     const {data,isPending,isError} = useCart();
