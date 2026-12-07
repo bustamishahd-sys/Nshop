@@ -1,10 +1,10 @@
-
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
 import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Alert from "@mui/material/Alert";
+import CircularProgress from "@mui/material/CircularProgress";
 
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
@@ -57,6 +57,7 @@ export default function ResetPassword() {
       console.log("Error:", error.response?.data);
 
       const apiError = error.response?.data;
+
       const message =
         (typeof apiError?.errors?.[0] === "string" &&
           apiError.errors[0]) ||
@@ -72,16 +73,23 @@ export default function ResetPassword() {
     <Container maxWidth="sm">
       <Box
         sx={{
-          bgcolor: "white",
-          p: 4,
+          bgcolor: "background.paper",
+          color: "text.primary",
+          p: { xs: 3, sm: 4 },
           borderRadius: 2,
           boxShadow: 3,
           mt: 8,
+          mb: 4,
         }}
       >
         <Typography
+          component="h1"
           variant="h5"
-          textAlign="center"
+          sx={{
+            textAlign: "center",
+            mb: 3,
+            fontWeight: 700,
+          }}
         >
           Reset Password
         </Typography>
@@ -91,7 +99,6 @@ export default function ResetPassword() {
           sx={{
             textAlign: "center",
             color: "text.secondary",
-            mt: 2,
             mb: 3,
           }}
         >
@@ -102,58 +109,89 @@ export default function ResetPassword() {
         <Box
           component="form"
           onSubmit={handleSubmit(onSubmit)}
+          noValidate
         >
-          <TextField
-            label="Verification Code"
-            placeholder="Enter your code"
-            fullWidth
-            size="small"
-            sx={{ mb: 3 }}
-            {...register("code")}
-            error={!!errors.code}
-            helperText={errors.code?.message}
-          />
+          {/* Verification Code */}
+          <Box sx={{ mb: 1 }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
+              Verification Code
+            </Typography>
 
-          <TextField
-            label="New Password"
-            type="password"
-            placeholder="Enter your new password"
-            fullWidth
-            size="small"
-            sx={{ mb: 3 }}
-            {...register("newPassword")}
-            error={!!errors.newPassword}
-            helperText={errors.newPassword?.message}
-          />
+            <TextField
+              placeholder="Enter your code"
+              size="small"
+              autoComplete="one-time-code"
+              {...register("code")}
+              error={!!errors.code}
+              helperText={errors.code?.message}
+            />
+          </Box>
 
-          <TextField
-            label="Confirm Password"
-            type="password"
-            placeholder="Confirm your new password"
-            fullWidth
-            size="small"
-            sx={{ mb: 3 }}
-            {...register("confirmPassword")}
-            error={!!errors.confirmPassword}
-            helperText={errors.confirmPassword?.message}
-          />
+          {/* New Password */}
+          <Box sx={{ mb: 1 }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
+              New Password
+            </Typography>
 
+            <TextField
+              type="password"
+              placeholder="Enter your new password"
+              size="small"
+              autoComplete="new-password"
+              {...register("newPassword")}
+              error={!!errors.newPassword}
+              helperText={errors.newPassword?.message}
+            />
+          </Box>
+
+          {/* Confirm Password */}
+          <Box sx={{ mb: 1 }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
+              Confirm Password
+            </Typography>
+
+            <TextField
+              type="password"
+              placeholder="Confirm your new password"
+              size="small"
+              autoComplete="new-password"
+              {...register("confirmPassword")}
+              error={!!errors.confirmPassword}
+              helperText={errors.confirmPassword?.message}
+            />
+          </Box>
+
+          {/* Server Error */}
           {serverError && (
             <Alert severity="error" sx={{ mb: 2 }}>
               {serverError}
             </Alert>
           )}
 
+          {/* Submit Button */}
           <Button
             type="submit"
             variant="contained"
+            color="primary"
             fullWidth
-            sx={{ mt: 2 }}
+            sx={{
+              mt: 2,
+              py: 1.2,
+            }}
             disabled={isSubmitting}
           >
-            {isSubmitting
-              ? "Resetting..."
-              : "Reset Password"}
+            {isSubmitting ? (
+              <>
+                <CircularProgress
+                  size={20}
+                  color="inherit"
+                  sx={{ mr: 1 }}
+                />
+                Resetting...
+              </>
+            ) : (
+              "Reset Password"
+            )}
           </Button>
         </Box>
       </Box>

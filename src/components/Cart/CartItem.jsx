@@ -10,6 +10,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { toast } from 'react-toastify';
 
 export default function CartItem({ item }) {
+  
   const { mutate: updateCartItem, isPending } = UseUpdateCartItem();
   const { mutate: removeItem, isPending: isRemovePending } = useRemoveItem();
   const handleIncrease = () => {

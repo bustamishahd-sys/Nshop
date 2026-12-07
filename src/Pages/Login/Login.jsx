@@ -1,4 +1,3 @@
-
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
 import Box from "@mui/material/Box";
@@ -44,10 +43,8 @@ export default function Login() {
 
       const result = response.data?.response ?? response.data;
 
-      // Get access token
       const token = result?.accessToken;
 
-      // Get username from API response
       const userName =
         result?.userName ??
         result?.fullName ??
@@ -64,10 +61,8 @@ export default function Login() {
         return;
       }
 
-      // Save token and username in Zustand
       login(token, userName);
 
-      // Navigate to home
       navigate("/", { replace: true });
 
     } catch (error) {
@@ -93,11 +88,13 @@ export default function Login() {
     <Container maxWidth="sm">
       <Box
         sx={{
-          bgcolor: "white",
+          bgcolor: "background.paper",
+          color: "text.primary",
           p: { xs: 3, sm: 4 },
           borderRadius: 2,
           boxShadow: 3,
           mt: 8,
+          mb: 4,
         }}
       >
         <Typography
@@ -130,12 +127,11 @@ export default function Login() {
           noValidate
         >
           {/* Email */}
-          <Box sx={{ mb: 2 }}>
+          <Box sx={{ mb: 1 }}>
             <Typography
               sx={{
                 fontWeight: 600,
                 fontSize: 14,
-                mb: 1,
               }}
             >
               Email Address
@@ -143,7 +139,6 @@ export default function Login() {
 
             <TextField
               placeholder="dana@example.com"
-              fullWidth
               size="small"
               type="email"
               autoComplete="email"
@@ -154,12 +149,11 @@ export default function Login() {
           </Box>
 
           {/* Password */}
-          <Box sx={{ mb: 2 }}>
+          <Box sx={{ mb: 1 }}>
             <Typography
               sx={{
                 fontWeight: 600,
                 fontSize: 14,
-                mb: 1,
               }}
             >
               Password
@@ -168,7 +162,6 @@ export default function Login() {
             <TextField
               type="password"
               placeholder="Enter your password"
-              fullWidth
               size="small"
               autoComplete="current-password"
               {...register("password")}
@@ -190,6 +183,7 @@ export default function Login() {
               component={RouterLink}
               to="/forgot-password"
               underline="hover"
+              color="primary.main"
             >
               Forgot Password?
             </Link>
@@ -205,8 +199,6 @@ export default function Login() {
             sx={{
               mt: 2,
               py: 1.2,
-              textTransform: "none",
-              fontWeight: 600,
             }}
           >
             {isSubmitting ? (
@@ -233,7 +225,11 @@ export default function Login() {
             }}
           >
             Don't have an account?{" "}
-            <Link component={RouterLink} to="/register">
+            <Link
+              component={RouterLink}
+              to="/register"
+              color="primary.main"
+            >
               Sign Up
             </Link>
           </Typography>

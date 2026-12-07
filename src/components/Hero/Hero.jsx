@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <Box
       sx={{
-        bgcolor: "#EEF2FF",
+        bgcolor: "primary.light",
         py: 10,
       }}
     >
@@ -22,23 +22,33 @@ export default function Hero() {
             <Typography
               variant="h3"
               fontWeight="bold"
-              sx={{ mb: 2, fontSize: "2.5rem"}}
+              color="text.primary"
+              sx={{ mb: 2, fontSize: "2.5rem" }}
             >
               Everything You Need,
-              <Box component="span" sx={{ color: "#3568D4", display: "block", fontSize: "2.5rem", fontWeight: "bold" }}>
+              <Box
+                component="span"
+                sx={{
+                  color: "primary.main",
+                  display: "block",
+                  fontSize: "2.5rem",
+                  fontWeight: "bold",
+                }}
+              >
                 One Place.
               </Box>
             </Typography>
 
             <Typography color="text.secondary" sx={{ mb: 3 }}>
-            Discover top quality smartphones, clothing, electronics, and home
-essentials with fast local delivery across Israel and priority dorm drop-offs.
+              Discover top quality smartphones, clothing, electronics, and home
+              essentials with fast local delivery across Israel and priority dorm drop-offs.
             </Typography>
 
             <Button variant="contained">
               Shop Now
             </Button>
           </Box>
+
           <Box
             component="img"
             src="/images/hero.webp"

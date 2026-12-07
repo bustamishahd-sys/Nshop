@@ -1,4 +1,3 @@
-
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
@@ -18,6 +17,9 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import Drawer from "@mui/material/Drawer";
 import { useState } from "react";
 import { useAuthStore } from "../store/useAuthStore";
+import { useThemeStore } from "../store/themestore";
+import DarkModeIcon from '@mui/icons-material/DarkMode';
+import LightModeIcon from '@mui/icons-material/LightMode';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -26,7 +28,8 @@ export default function Navbar() {
   const token = useAuthStore((state) => state.token);
   const userName = useAuthStore((state) => state.userName);
   const logout = useAuthStore((state) => state.logout);
-
+  const toggleMode = useThemeStore((state) => state.toggleMode);
+  const mode = useThemeStore((state) => state.mode);
   const handleLogout = () => {
     logout();
     setOpen(false);
@@ -34,12 +37,11 @@ export default function Navbar() {
   };
 
   const closeDrawer = () => setOpen(false);
-
   const accountName = userName || "Account";
 
   const navButtonStyle = {
     textTransform: "none",
-    color: "#434653",
+    color: "text.primary",
     fontWeight: 600,
     fontSize: "14px",
   };
@@ -49,7 +51,9 @@ export default function Navbar() {
       <AppBar
         position="static"
         sx={{
-          bgcolor: "white",
+          bgcolor: "background.paper",
+          color: "text.primary",
+          backgroundImage: "none",
           boxShadow: 1,
         }}
       >
@@ -67,7 +71,7 @@ export default function Navbar() {
                 onClick={() => setOpen(true)}
                 sx={{
                   display: { xs: "flex", md: "none" },
-                  color: "#434653",
+                  color: "text.primary",
                 }}
                 aria-label="Open menu"
               >
@@ -79,7 +83,7 @@ export default function Navbar() {
                 to="/"
                 variant="h6"
                 sx={{
-                  color: "#0C4EBA",
+                  color: "primary.main",
                   fontWeight: "bold",
                   textDecoration: "none",
                 }}
@@ -96,6 +100,7 @@ export default function Navbar() {
                 ml: 3,
               }}
             >
+             
               <Button
                 component={NavLink}
                 to="/"
@@ -123,7 +128,7 @@ export default function Navbar() {
                 flexGrow: 1,
                 ml: 3,
                 "& .MuiOutlinedInput-root": {
-                  bgcolor: "#F0F3FF",
+                  bgcolor: "primary.light",
                   borderRadius: 2,
                 },
               }}
@@ -137,7 +142,16 @@ export default function Navbar() {
                 },
               }}
             />
-
+              { /* Dark Mode / Light Mode */}
+              <IconButton 
+                onClick={toggleMode}
+                sx={{
+                  color: "inherit",
+                }}
+                aria-label="Toggle theme"
+              >
+               {mode === "light" ? <DarkModeIcon /> : <LightModeIcon />}
+              </IconButton>
             <Box sx={{ flexGrow: { xs: 1, md: 0 } }} />
 
             {/* Shopping Cart */}
@@ -146,7 +160,7 @@ export default function Navbar() {
               to="/Cart"
               sx={{
                 ml: { xs: 0, md: 2 },
-                color: "#434653",
+                color: "text.primary",
               }}
               aria-label="Shopping cart"
             >
@@ -173,7 +187,7 @@ export default function Navbar() {
                     alignItems: "center",
                     gap: 1,
                     textTransform: "none",
-                    color: "#434653",
+                    color: "text.primary",
                     fontWeight: 600,
                   }}
                 >
@@ -181,8 +195,8 @@ export default function Navbar() {
                     sx={{
                       width: 30,
                       height: 30,
-                      bgcolor: "#E3EBFF",
-                      color: "#0C4EBA",
+                      bgcolor: "secondary.main",
+                      color: "primary.main",
                       fontSize: "14px",
                     }}
                   >
@@ -204,7 +218,7 @@ export default function Navbar() {
                   startIcon={<LogoutIcon />}
                   sx={{
                     textTransform: "none",
-                    color: "#0C4EBA",
+                    color: "primary.main",
                     fontSize: "14px",
                     fontWeight: 600,
                     whiteSpace: "nowrap",
@@ -219,7 +233,7 @@ export default function Navbar() {
                 to="/login"
                 sx={{
                   textTransform: "none",
-                  color: "#0C4EBA",
+                  color: "primary.main",
                   fontSize: "14px",
                   fontWeight: 600,
                   ml: 2,
@@ -252,7 +266,7 @@ export default function Navbar() {
           <Typography
             variant="h6"
             sx={{
-              color: "#0C4EBA",
+              color: "primary.main",
               fontWeight: "bold",
               mb: 3,
             }}
@@ -304,8 +318,8 @@ export default function Navbar() {
                   sx={{
                     width: 30,
                     height: 30,
-                    bgcolor: "#E3EBFF",
-                    color: "#0C4EBA",
+                    bgcolor: "secondary.main",
+                    color: "primary.main",
                     fontSize: "14px",
                   }}
                 >
@@ -322,7 +336,7 @@ export default function Navbar() {
                 sx={{
                   justifyContent: "flex-start",
                   textTransform: "none",
-                  color: "#0C4EBA",
+                  color: "primary.main",
                   mt: 1,
                 }}
               >
@@ -338,7 +352,7 @@ export default function Navbar() {
               sx={{
                 justifyContent: "flex-start",
                 textTransform: "none",
-                color: "#0C4EBA",
+                color: "primary.main",
                 mt: 2,
               }}
             >

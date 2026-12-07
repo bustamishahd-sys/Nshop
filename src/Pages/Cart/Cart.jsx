@@ -8,7 +8,12 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Alert from '@mui/material/Alert';
 import CartItem from '../../components/Cart/CartItem';
 import CartSummary from '../../components/Cart/CartSummary';
+import useClearCart from '../../hooks/useClearCart';
+import { toast } from 'react-toastify';
+import IconButton from '@mui/material/IconButton';
+import ClearIcon from '@mui/icons-material/Clear';
 export default function Cart() {
+    const { mutate: clearCart, isPending: isClearPending } = useClearCart();
     const token = useAuthStore((state)=>state.token);
     const {data,isPending,isError} = useCart();
     if(!token){
@@ -38,16 +43,52 @@ export default function Cart() {
             </Box>
         )
     }
+  const handleClearCart = () => {
+  clearCart(undefined, {
+    onSuccess: () => {
+      toast.success("Cart cleared successfully!");
+    },
+    onError: () => {
+      toast.error("Failed to clear cart.");
+    }
+  });
+};
 return (
- <Box sx={{gridTemplateColumns:'2fr 1fr',display:'grid',gap:4,mt:4}}>
-    <Box sx={{flex:'1 1 60%',mr:2}}>
-        {data.items.map((item)=>(
-            <CartItem key={item.id} item={item} />
-        ))}
+  <Box sx={{
+    display: 'grid',
+    gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' },
+    gap: 4,
+    mt: 4
+  }}>
+    <Box>
+      <Box sx={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        mb: 2
+      }}>
+        <Typography variant="h5">
+          Shopping Cart
+        </Typography>
+
+        <Button
+          color="error"
+          startIcon={<ClearIcon />}
+          onClick={handleClearCart}
+          disabled={isClearPending}
+        >
+          Clear Cart
+        </Button>
+      </Box>
+
+      {data.items.map((item) => (
+        <CartItem key={item.productId} item={item} />
+      ))}
     </Box>
-       <Box>
+
+    <Box>
       <CartSummary totalPrice={data.cartTotal} />
     </Box>
-    </Box>
+  </Box>
 );
 }
