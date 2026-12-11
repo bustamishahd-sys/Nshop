@@ -1,9 +1,18 @@
 import axios from "axios";
+import { useLanguageStore } from "../store/languageStore";
 
 const axiosInstance = axios.create({
-    baseURL:import.meta.env.VITE_BASEURL,
-    headers:{
-        "Accept-Language":"en"
-    }
-}); 
+  baseURL: import.meta.env.VITE_BASEURL,
+  headers: {
+    "Accept-Language": "en",
+  },
+});
+
+axiosInstance.interceptors.request.use((config) => {
+  config.headers["Accept-Language"] =
+    useLanguageStore.getState().language;
+
+  return config;
+});
+
 export default axiosInstance;

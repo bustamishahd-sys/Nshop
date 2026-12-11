@@ -11,10 +11,13 @@ import { useNavigate, useLocation } from "react-router";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 import { resetPasswordSchema } from "../../validations/authSchema";
 
 export default function ResetPassword() {
+
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const email = location.state?.email;
@@ -34,9 +37,7 @@ export default function ResetPassword() {
     setServerError(null);
 
     if (!email) {
-      setServerError(
-        "Please return to Forgot Password and enter your email."
-      );
+      setServerError(t("resetPassword.missingEmail"));
       return;
     }
 
@@ -63,7 +64,7 @@ export default function ResetPassword() {
           apiError.errors[0]) ||
         (typeof apiError?.message === "string" &&
           apiError.message) ||
-        "Invalid code or password. Please try again.";
+        t("resetPassword.error");
 
       setServerError(message);
     }
@@ -91,7 +92,7 @@ export default function ResetPassword() {
             fontWeight: 700,
           }}
         >
-          Reset Password
+          {t("resetPassword.title")}
         </Typography>
 
         <Typography
@@ -102,8 +103,7 @@ export default function ResetPassword() {
             mb: 3,
           }}
         >
-          Enter the verification code sent to your email
-          and choose a new password.
+          {t("resetPassword.description")}
         </Typography>
 
         <Box
@@ -114,11 +114,11 @@ export default function ResetPassword() {
           {/* Verification Code */}
           <Box sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
-              Verification Code
+              {t("resetPassword.code")}
             </Typography>
 
             <TextField
-              placeholder="Enter your code"
+              placeholder={t("resetPassword.codePlaceholder")}
               size="small"
               autoComplete="one-time-code"
               {...register("code")}
@@ -130,12 +130,12 @@ export default function ResetPassword() {
           {/* New Password */}
           <Box sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
-              New Password
+              {t("resetPassword.password")}
             </Typography>
 
             <TextField
               type="password"
-              placeholder="Enter your new password"
+              placeholder={t("resetPassword.passwordPlaceholder")}
               size="small"
               autoComplete="new-password"
               {...register("newPassword")}
@@ -147,12 +147,12 @@ export default function ResetPassword() {
           {/* Confirm Password */}
           <Box sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
-              Confirm Password
+              {t("resetPassword.confirmPassword")}
             </Typography>
 
             <TextField
               type="password"
-              placeholder="Confirm your new password"
+              placeholder={t("resetPassword.confirmPasswordPlaceholder")}
               size="small"
               autoComplete="new-password"
               {...register("confirmPassword")}
@@ -187,10 +187,10 @@ export default function ResetPassword() {
                   color="inherit"
                   sx={{ mr: 1 }}
                 />
-                Resetting...
+                {t("resetPassword.resetting")}
               </>
             ) : (
-              "Reset Password"
+              t("resetPassword.submit")
             )}
           </Button>
         </Box>

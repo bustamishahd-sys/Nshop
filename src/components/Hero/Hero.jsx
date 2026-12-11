@@ -1,6 +1,35 @@
 import { Box, Container, Typography, Button } from "@mui/material";
+import { useTranslation } from "react-i18next";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 
-export default function Hero() {
+export default function Hero({ banners }) {
+
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (!banners?.length) return;
+
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % banners.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [banners]);
+
+  if (!banners?.length) return null;
+
+  const banner = banners[currentIndex] || banners[0];
+
+  const handleClick = () => {
+    if (banner.linkType === "Category") {
+      navigate(`/products?categoryId=${banner.linkValue}`);
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -25,41 +54,65 @@ export default function Hero() {
               color="text.primary"
               sx={{ mb: 2, fontSize: "2.5rem" }}
             >
-              Everything You Need,
-              <Box
-                component="span"
-                sx={{
-                  color: "primary.main",
-                  display: "block",
-                  fontSize: "2.5rem",
-                  fontWeight: "bold",
-                }}
-              >
-                One Place.
-              </Box>
+              {banner.title}
             </Typography>
 
             <Typography color="text.secondary" sx={{ mb: 3 }}>
-              Discover top quality smartphones, clothing, electronics, and home
-              essentials with fast local delivery across Israel and priority dorm drop-offs.
+              {banner.subtitle}
             </Typography>
 
-            <Button variant="contained">
-              Shop Now
+            <Button
+              variant="contained"
+              onClick={handleClick}
+            >
+              {t("hero.shopNow")}
             </Button>
           </Box>
 
           <Box
             component="img"
-            src="/images/hero.webp"
-            alt="Shopping"
+            src={banner.image}
+            alt={banner.title}
+            onClick={handleClick}
             sx={{
               width: { xs: "100%", md: "45%" },
+              height: 320,
               borderRadius: 3,
               objectFit: "cover",
+              cursor: "pointer",
             }}
           />
         </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            gap: 1,
+            mt: 4,
+          }}
+        >
+          {banners.map((item, index) => (
+            <Box
+              key={item.id}
+              component="button"
+              aria-label={`Banner ${index + 1}`}
+              onClick={() => setCurrentIndex(index)}
+              sx={{
+                width: 12,
+                height: 12,
+                border: "none",
+                borderRadius: "50%",
+                cursor: "pointer",
+                bgcolor:
+                  currentIndex === index
+                    ? "primary.main"
+                    : "text.disabled",
+              }}
+            />
+          ))}
+        </Box>
+
       </Container>
     </Box>
   );

@@ -18,18 +18,33 @@ import Drawer from "@mui/material/Drawer";
 import { useState } from "react";
 import { useAuthStore } from "../store/useAuthStore";
 import { useThemeStore } from "../store/themestore";
-import DarkModeIcon from '@mui/icons-material/DarkMode';
-import LightModeIcon from '@mui/icons-material/LightMode';
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import { useLanguageStore } from "../store/languageStore";
+import { useTranslation } from "react-i18next";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
+  const { t, i18n } = useTranslation();
+
   const token = useAuthStore((state) => state.token);
   const userName = useAuthStore((state) => state.userName);
   const logout = useAuthStore((state) => state.logout);
+
   const toggleMode = useThemeStore((state) => state.toggleMode);
   const mode = useThemeStore((state) => state.mode);
+
+  const toggleLanguage = useLanguageStore(
+    (state) => state.toggleLanguage
+  );
+
+  const handleLanguageChange = () => {
+    toggleLanguage();
+    i18n.changeLanguage(useLanguageStore.getState().language);
+  };
+
   const handleLogout = () => {
     logout();
     setOpen(false);
@@ -37,7 +52,8 @@ export default function Navbar() {
   };
 
   const closeDrawer = () => setOpen(false);
-  const accountName = userName || "Account";
+
+  const accountName = userName || t("nav.account");
 
   const navButtonStyle = {
     textTransform: "none",
@@ -59,6 +75,7 @@ export default function Navbar() {
       >
         <Container maxWidth="xl">
           <Toolbar sx={{ gap: 1 }}>
+
             {/* Logo and Mobile Menu */}
             <Box
               sx={{
@@ -73,7 +90,7 @@ export default function Navbar() {
                   display: { xs: "flex", md: "none" },
                   color: "text.primary",
                 }}
-                aria-label="Open menu"
+                aria-label={t("nav.openMenu")}
               >
                 <MenuIcon />
               </IconButton>
@@ -100,14 +117,13 @@ export default function Navbar() {
                 ml: 3,
               }}
             >
-             
               <Button
                 component={NavLink}
                 to="/"
                 end
                 sx={navButtonStyle}
               >
-                Home
+                {t("nav.home")}
               </Button>
 
               <Button
@@ -115,14 +131,14 @@ export default function Navbar() {
                 to="/products"
                 sx={navButtonStyle}
               >
-                Shop
+                {t("nav.shop")}
               </Button>
             </Box>
 
             {/* Search */}
             <TextField
               size="small"
-              placeholder="Search products..."
+              placeholder={t("nav.search")}
               sx={{
                 display: { xs: "none", md: "flex" },
                 flexGrow: 1,
@@ -142,16 +158,34 @@ export default function Navbar() {
                 },
               }}
             />
-              { /* Dark Mode / Light Mode */}
-              <IconButton 
-                onClick={toggleMode}
-                sx={{
-                  color: "inherit",
-                }}
-                aria-label="Toggle theme"
-              >
-               {mode === "light" ? <DarkModeIcon /> : <LightModeIcon />}
-              </IconButton>
+
+            {/* Dark Mode / Light Mode */}
+            <IconButton
+              onClick={toggleMode}
+              sx={{
+                color: "inherit",
+              }}
+              aria-label={t("nav.toggleTheme")}
+            >
+              {mode === "light" ? (
+                <DarkModeIcon />
+              ) : (
+                <LightModeIcon />
+              )}
+            </IconButton>
+
+            {/* Language Toggle */}
+            <Button
+              onClick={handleLanguageChange}
+              sx={{
+                color: "inherit",
+                textTransform: "none",
+              }}
+              aria-label={t("nav.toggleLanguage")}
+            >
+              {t("nav.switchLanguage")}
+            </Button>
+
             <Box sx={{ flexGrow: { xs: 1, md: 0 } }} />
 
             {/* Shopping Cart */}
@@ -162,7 +196,7 @@ export default function Navbar() {
                 ml: { xs: 0, md: 2 },
                 color: "text.primary",
               }}
-              aria-label="Shopping cart"
+              aria-label={t("nav.shoppingCart")}
             >
               <Badge color="primary">
                 <ShoppingBagOutlinedIcon />
@@ -224,7 +258,7 @@ export default function Navbar() {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  Logout
+                  {t("nav.logout")}
                 </Button>
               </Box>
             ) : (
@@ -241,7 +275,7 @@ export default function Navbar() {
                   display: { xs: "none", md: "flex" },
                 }}
               >
-                Sign In
+                {t("nav.login")}
               </Button>
             )}
           </Toolbar>
@@ -284,7 +318,7 @@ export default function Navbar() {
               justifyContent: "flex-start",
             }}
           >
-            Home
+            {t("nav.home")}
           </Button>
 
           <Button
@@ -297,7 +331,7 @@ export default function Navbar() {
               justifyContent: "flex-start",
             }}
           >
-            Shop
+            {t("nav.shop")}
           </Button>
 
           {token ? (
@@ -340,7 +374,7 @@ export default function Navbar() {
                   mt: 1,
                 }}
               >
-                Logout
+                {t("nav.logout")}
               </Button>
             </>
           ) : (
@@ -356,7 +390,7 @@ export default function Navbar() {
                 mt: 2,
               }}
             >
-              Sign In
+              {t("nav.login")}
             </Button>
           )}
         </Box>

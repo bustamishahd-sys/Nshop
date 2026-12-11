@@ -15,8 +15,11 @@ import { loginSchema } from "../../validations/authSchema";
 import { useState } from "react";
 import axios from "axios";
 import { useAuthStore } from "../../store/useAuthStore";
+import { useTranslation } from "react-i18next";
 
 export default function Login() {
+
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const login = useAuthStore((state) => state.login);
@@ -55,9 +58,7 @@ export default function Login() {
         "";
 
       if (!token) {
-        setServerError(
-          "Access token not found in server response."
-        );
+        setServerError(t("login.missingToken"));
         return;
       }
 
@@ -73,13 +74,12 @@ export default function Login() {
       const message =
         (Array.isArray(apiErrors) ? apiErrors[0] : null) ||
         error.response?.data?.message ||
-        error.message ||
-        "Something went wrong. Please try again.";
+        t("login.error");
 
       setServerError(
         typeof message === "string"
           ? message
-          : "Login failed. Please try again."
+          : t("login.error")
       );
     }
   };
@@ -106,7 +106,7 @@ export default function Login() {
             fontWeight: 700,
           }}
         >
-          Sign In to NEXORA
+          {t("login.title")}
         </Typography>
 
         <Typography
@@ -117,8 +117,7 @@ export default function Login() {
             mb: 3,
           }}
         >
-          Welcome back! Enter your university or personal email
-          to access your account.
+          {t("login.description")}
         </Typography>
 
         <Box
@@ -134,7 +133,7 @@ export default function Login() {
                 fontSize: 14,
               }}
             >
-              Email Address
+              {t("login.email")}
             </Typography>
 
             <TextField
@@ -156,12 +155,12 @@ export default function Login() {
                 fontSize: 14,
               }}
             >
-              Password
+              {t("login.password")}
             </Typography>
 
             <TextField
               type="password"
-              placeholder="Enter your password"
+              placeholder={t("login.passwordPlaceholder")}
               size="small"
               autoComplete="current-password"
               {...register("password")}
@@ -185,7 +184,7 @@ export default function Login() {
               underline="hover"
               color="primary.main"
             >
-              Forgot Password?
+              {t("login.forgotPassword")}
             </Link>
           </Box>
 
@@ -208,10 +207,10 @@ export default function Login() {
                   color="inherit"
                   sx={{ mr: 1 }}
                 />
-                Signing in...
+                {t("login.signingIn")}
               </>
             ) : (
-              "Sign In"
+              t("login.submit")
             )}
           </Button>
 
@@ -224,13 +223,13 @@ export default function Login() {
               color: "text.secondary",
             }}
           >
-            Don't have an account?{" "}
+            {t("login.noAccount")}{" "}
             <Link
               component={RouterLink}
               to="/register"
               color="primary.main"
             >
-              Sign Up
+              {t("login.register")}
             </Link>
           </Typography>
         </Box>

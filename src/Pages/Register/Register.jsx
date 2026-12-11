@@ -16,8 +16,11 @@ import { registerSchema } from "../../validations/authSchema";
 
 import { useState } from "react";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 export default function Register() {
+
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [serverError, setServerError] = useState(null);
 
@@ -49,7 +52,7 @@ export default function Register() {
       const message = error.response?.data?.errors?.[0];
 
       setServerError(
-        message || "An error occurred during registration."
+        message || t("register.error")
       );
     }
   };
@@ -76,7 +79,7 @@ export default function Register() {
             fontWeight: 700,
           }}
         >
-          Create Your Account
+          {t("register.title")}
         </Typography>
 
         <Typography
@@ -87,8 +90,7 @@ export default function Register() {
             mb: 3,
           }}
         >
-          Join NEXORA to explore products, track orders, and get
-          campus student deals.
+          {t("register.description")}
         </Typography>
 
         <Box
@@ -99,11 +101,11 @@ export default function Register() {
           {/* Full Name */}
           <Box sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
-              Full Name
+              {t("register.fullName")}
             </Typography>
 
             <TextField
-              placeholder="e.g., Dana Levi"
+              placeholder={t("register.fullNamePlaceholder")}
               size="small"
               autoComplete="name"
               {...register("fullName")}
@@ -115,11 +117,11 @@ export default function Register() {
           {/* User Name */}
           <Box sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
-              User Name
+              {t("register.userName")}
             </Typography>
 
             <TextField
-              placeholder="Enter your username"
+              placeholder={t("register.userNamePlaceholder")}
               size="small"
               autoComplete="username"
               {...register("userName")}
@@ -131,7 +133,7 @@ export default function Register() {
           {/* Email */}
           <Box sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
-              Email Address
+              {t("register.email")}
             </Typography>
 
             <TextField
@@ -148,11 +150,11 @@ export default function Register() {
           {/* Phone Number */}
           <Box sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
-              Phone Number
+              {t("register.phone")}
             </Typography>
 
             <TextField
-              placeholder="Enter your phone number"
+              placeholder={t("register.phonePlaceholder")}
               size="small"
               type="tel"
               autoComplete="tel"
@@ -165,12 +167,12 @@ export default function Register() {
           {/* Password */}
           <Box sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
-              Password
+              {t("register.password")}
             </Typography>
 
             <TextField
               type="password"
-              placeholder="Enter your password"
+              placeholder={t("login.passwordPlaceholder")}
               size="small"
               autoComplete="new-password"
               {...register("password")}
@@ -182,12 +184,12 @@ export default function Register() {
           {/* Confirm Password */}
           <Box sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 14 }}>
-              Confirm Password
+              {t("register.confirmPassword")}
             </Typography>
 
             <TextField
               type="password"
-              placeholder="Confirm your password"
+              placeholder={t("register.confirmPasswordPlaceholder")}
               size="small"
               autoComplete="new-password"
               {...register("confirmPassword")}
@@ -204,7 +206,7 @@ export default function Register() {
               }
               label={
                 <Typography variant="body2">
-                  I agree to the Terms & Conditions and Privacy Policy
+                  {t("register.agreeToTerms")}
                 </Typography>
               }
             />
@@ -246,10 +248,10 @@ export default function Register() {
                   color="inherit"
                   sx={{ mr: 1 }}
                 />
-                Registering...
+                {t("register.registering")}
               </>
             ) : (
-              "Register"
+              t("register.submit")
             )}
           </Button>
 
@@ -262,13 +264,13 @@ export default function Register() {
               color: "text.secondary",
             }}
           >
-            Already have an account?{" "}
+            {t("register.haveAccount")}{" "}
             <Link
               component={RouterLink}
               to="/login"
               color="primary.main"
             >
-              Sign In
+              {t("register.login")}
             </Link>
           </Typography>
         </Box>

@@ -1,21 +1,13 @@
-import Alert from '@mui/material/Alert';
-import CircularProgress from '@mui/material/CircularProgress';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import { UseCategories } from '../../hooks/UseCategories';
 import CategoryItem from './CategoryItem';
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
+import { useTranslation } from 'react-i18next';
 
-export default function Categories() {
-  const { data, isPending, isError } = UseCategories();
+export default function Categories({ categories }) {
 
-  if (isPending) return <CircularProgress />;
-
-  if (isError)
-    return <Alert severity="error">Failed to fetch categories</Alert>;
-
-  console.log(data);
+  const { t } = useTranslation();
 
   return (
     <Box
@@ -35,11 +27,11 @@ export default function Categories() {
             fontWeight: 'bold',
           }}
         >
-          Shop by Category
+          {t("home.categories")}
         </Typography>
 
         <Grid container spacing={3}>
-          {data.map((category) => (
+          {categories.map((category) => (
             <Grid
               key={category.id}
               size={{ xs: 12, sm: 6, md: 3 }}

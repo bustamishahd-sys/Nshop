@@ -3,8 +3,11 @@ import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined
 import PaymentIcon from "@mui/icons-material/Payment";
 import SupportAgentIcon from "@mui/icons-material/SupportAgent";
 import AssignmentReturnIcon from "@mui/icons-material/AssignmentReturn";
+import { useTranslation } from "react-i18next";
 
 export default function Features() {
+  const { t } = useTranslation();
+
   return (
     <Box sx={{ py: 4, bgcolor: "background.paper" }}>
       <Container maxWidth="xl">
@@ -42,7 +45,7 @@ export default function Features() {
                     fontSize: 16,
                   }}
                 >
-                  Free Standard Delivery
+                  {t("features.shipping")}
                 </Typography>
 
                 <Typography
@@ -50,8 +53,7 @@ export default function Features() {
                   color="text.secondary"
                   sx={{ fontSize: 12 }}
                 >
-                  Complimentary shipping across campus dorms and residential
-                  Israel.
+                  {t("features.shippingDescription")}
                 </Typography>
               </Box>
             </Box>
@@ -89,7 +91,7 @@ export default function Features() {
                     fontSize: 16,
                   }}
                 >
-                  Secure Payments
+                  {t("features.payment")}
                 </Typography>
 
                 <Typography
@@ -97,7 +99,7 @@ export default function Features() {
                   color="text.secondary"
                   sx={{ fontSize: 12 }}
                 >
-                  Visa, Mastercard, Bit, and verified Cash-on-Delivery options.
+                  {t("features.paymentDescription")}
                 </Typography>
               </Box>
             </Box>
@@ -135,7 +137,7 @@ export default function Features() {
                     fontSize: 16,
                   }}
                 >
-                  24/7 Student Support
+                  {t("features.support")}
                 </Typography>
 
                 <Typography
@@ -143,8 +145,7 @@ export default function Features() {
                   color="text.secondary"
                   sx={{ fontSize: 12 }}
                 >
-                  Dedicated academic assistance hotline and active chat
-                  representatives.
+                  {t("features.supportDescription")}
                 </Typography>
               </Box>
             </Box>
@@ -182,7 +183,7 @@ export default function Features() {
                     fontSize: 16,
                   }}
                 >
-                  14-Day Easy Returns
+                  {t("features.returns")}
                 </Typography>
 
                 <Typography
@@ -190,8 +191,7 @@ export default function Features() {
                   color="text.secondary"
                   sx={{ fontSize: 12 }}
                 >
-                  Hassle-free locker exchange drop-off with full money-back
-                  guarantee.
+                  {t("features.returnsDescription")}
                 </Typography>
               </Box>
             </Box>

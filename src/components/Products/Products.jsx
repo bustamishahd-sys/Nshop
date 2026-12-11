@@ -1,33 +1,51 @@
-
-import Alert from "@mui/material/Alert";
-import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-
-import { UseProducts } from "../../hooks/UseProducts";
+import Button from "@mui/material/Button";
 import ProductCard from "./ProductCard";
+import { Link } from "react-router";
+import { useTranslation } from "react-i18next";
 
-export default function Products() {
-  const {data, isPending, isError} = UseProducts();
-  if (isPending) 
-    return <CircularProgress />
-  if (isError) return
-      <Alert severity="error">
-        Failed to load products.
-      </Alert>
-  console.log(data);
+export default function Products({ title, products, categoryId }) {
+
+  const { t } = useTranslation();
+
+  if (!products?.length) return null;
 
   return (
     <Box sx={{ py: 4 }}>
       <Container maxWidth="xl">
-        <Typography
-          variant="h5"
-          component="h2"
-          sx={{ mb: 3, fontSize: 32, fontWeight: "bold" }}
+
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 2,
+            mb: 3,
+          }}
         >
-          Shop by Products
-        </Typography>
+          <Typography
+            variant="h5"
+            component="h2"
+            sx={{
+              fontSize: { xs: 24, md: 32 },
+              fontWeight: "bold",
+            }}
+          >
+            {title}
+          </Typography>
+
+          {categoryId != null && (
+            <Button
+              component={Link}
+              to={`/products?categoryId=${categoryId}`}
+              variant="outlined"
+            >
+              {t("home.viewAll")}
+            </Button>
+          )}
+        </Box>
 
         <Box
           sx={{
@@ -41,11 +59,15 @@ export default function Products() {
             gap: 3,
           }}
         >
-       {Array.isArray(data) &&
-  data.map((product) => (
-    <ProductCard key={product.id} product={product} />
-  ))}
+          {products.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+            />
+          ))}
         </Box>
+
       </Container>
     </Box>
-  )}
+  );
+}

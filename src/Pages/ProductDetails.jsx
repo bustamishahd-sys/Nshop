@@ -1,8 +1,8 @@
-
 import { useNavigate, useParams } from "react-router";
 import { UseProductDetails } from "../hooks/UseProductDetails";
 import useAddToCart from "../hooks/useAddToCart";
 import { useAuthStore } from "../store/useAuthStore";
+import { useTranslation } from "react-i18next";
 
 import CircularProgress from "@mui/material/CircularProgress";
 import Alert from "@mui/material/Alert";
@@ -13,7 +13,11 @@ import Card from "@mui/material/Card";
 import Rating from "@mui/material/Rating";
 import Divider from "@mui/material/Divider";
 import { Button, CardContent, Chip } from "@mui/material";
+
 export default function ProductDetails() {
+
+  const { t } = useTranslation();
+
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -57,7 +61,7 @@ export default function ProductDetails() {
   if (isError) {
     return (
       <Alert severity="error" sx={{ mt: 3 }}>
-        Failed to load product details.
+        {t("productDetails.loadError")}
       </Alert>
     );
   }
@@ -65,7 +69,7 @@ export default function ProductDetails() {
   if (!product) {
     return (
       <Alert severity="warning" sx={{ mt: 3 }}>
-        Product not found.
+        {t("productDetails.notFound")}
       </Alert>
     );
   }
@@ -95,7 +99,6 @@ export default function ProductDetails() {
           <CardContent />
         </Card>
 
-
         <Box>
           <Typography variant="h4" sx={{ mb: 2 }}>
             {product.name}
@@ -117,7 +120,11 @@ export default function ProductDetails() {
 
           {inStock != null && (
             <Chip
-              label={inStock ? "In Stock" : "Out of Stock"}
+              label={
+                inStock
+                  ? t("products.inStock")
+                  : t("products.outOfStock")
+              }
               color={inStock ? "success" : "error"}
               sx={{ mb: 2 }}
             />
@@ -126,20 +133,21 @@ export default function ProductDetails() {
           <Typography sx={{ mb: 3 }}>
             {product.description}
           </Typography>
-       
-<Button
-  variant="contained"
-  disabled={addToCartPending || inStock === false}
-  onClick={handleAddToCart}
-  sx={{
-    textTransform: "none",
-    px: 4,
-    py: 1.2,
-  }}
->
-  {addToCartPending ? "Adding..." : "Add to Cart"}
-</Button>
 
+          <Button
+            variant="contained"
+            disabled={addToCartPending || inStock === false}
+            onClick={handleAddToCart}
+            sx={{
+              textTransform: "none",
+              px: 4,
+              py: 1.2,
+            }}
+          >
+            {addToCartPending
+              ? t("productDetails.addingToCart")
+              : t("productDetails.addToCart")}
+          </Button>
         </Box>
       </Box>
 
@@ -147,7 +155,7 @@ export default function ProductDetails() {
 
       {/* Customer Reviews */}
       <Typography variant="h5" sx={{ mb: 2 }}>
-        Customer Reviews
+        {t("productDetails.reviews")}
       </Typography>
 
       {Array.isArray(product.reviews) &&
@@ -155,9 +163,7 @@ export default function ProductDetails() {
         product.reviews.map((review, index) => (
           <Box key={review.id ?? index} sx={{ mb: 3 }}>
             <Rating
-              value={
-                Number(review.rate ?? review.rating) || 0
-              }
+              value={Number(review.rate ?? review.rating) || 0}
               readOnly
               size="small"
             />
@@ -171,7 +177,7 @@ export default function ProductDetails() {
         ))
       ) : (
         <Typography color="text.secondary">
-          No reviews yet.
+          {t("productDetails.noReviews")}
         </Typography>
       )}
     </>

@@ -1,15 +1,48 @@
 import { useQuery } from "@tanstack/react-query";
-
 import axiosInstance from "../api/axiosInstance";
+import { useLanguageStore } from "../store/languageStore";
 
-export const UseProducts = () => {
+export const UseProducts = (
+    categoryId,
+    page = 1,
+    limit = 12,
+    sortBy = "name",
+    ascending = true,
+     minPrice,
+    maxPrice
+) => {
+
+    const language = useLanguageStore((state) => state.language);
+
     const getProducts = async () => {
-        const response = await axiosInstance.get(`Products`);
-        return response.data.response.data;
+        const response = await axiosInstance.get("Products", {
+          params: {
+    categoryId,
+    page,
+    limit,
+    sortBy,
+    ascending,
+    minPrice,
+    maxPrice
+}
+        });
+
+        return response.data.response;
     }
+
     return useQuery({
-        queryKey: ["products"],
+       queryKey: [
+    "products",
+    language,
+    categoryId,
+    page,
+    limit,
+    sortBy,
+    ascending,
+    minPrice,
+    maxPrice
+],
         queryFn: getProducts,
-        staleTime: 1000*60*5
+        staleTime: 1000 * 60 * 5
     })
 }

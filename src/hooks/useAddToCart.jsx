@@ -1,11 +1,14 @@
-
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import authAxiosInstance from "../api/authAxiosInstance";
 import { useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 export default function useAddToCart() {
+
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
+
   const addToCart = async (productId) => {
     const response = await authAxiosInstance.post("Carts", {
       ProductId: productId,
@@ -19,7 +22,7 @@ export default function useAddToCart() {
     mutationFn: addToCart,
 
     onSuccess: () => {
-      toast.success("Product added to cart successfully!");
+      toast.success(t("products.addedToCart"));
       queryClient.invalidateQueries({ queryKey: ["cart"] });
     },
 
@@ -28,7 +31,7 @@ export default function useAddToCart() {
       console.log("Status:", error.response?.status);
       console.log("Response:", error.response?.data);
 
-      toast.error("Failed to add product to cart.");
+      toast.error(t("products.addToCartError"));
     },
   });
 }
