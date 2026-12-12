@@ -27,16 +27,16 @@
     "shopNow": "تسوق الآن",
     "imageAlt": "التسوق"
   },
-  "features": {
-    "shipping": "توصيل مجاني",
-    "shippingDescription": "توصيل مجاني للسكن الجامعي والمناطق السكنية داخل إسرائيل.",
-    "payment": "دفع آمن",
-    "paymentDescription": "خيارات دفع آمنة عبر Visa وMastercard وBit والدفع عند الاستلام.",
-    "support": "دعم الطلاب على مدار الساعة",
-    "supportDescription": "خط مخصص للمساعدة الأكاديمية وخدمة المحادثة المباشرة.",
-    "returns": "إرجاع سهل خلال 14 يومًا",
-    "returnsDescription": "استبدال سهل عبر خزائن التسليم مع ضمان استرداد كامل المبلغ."
-  },
+ "features": {
+  "shipping": "توصيل سريع",
+  "shippingDescription": "شحن سريع وموثوق",
+  "payment": "دفع آمن",
+  "paymentDescription": "طرق دفع سهلة وآمنة",
+  "support": "خدمة العملاء",
+  "supportDescription": "نحن هنا لمساعدتك",
+  "returns": "إرجاع سهل",
+  "returnsDescription": "إرجاع المنتجات بكل سهولة"
+},
   "home": {
     "categories": "التصنيفات",
     "products": "المنتجات",

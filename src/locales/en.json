@@ -27,16 +27,16 @@
     "shopNow": "Shop Now",
     "imageAlt": "Shopping"
   },
-  "features": {
-    "shipping": "Free Standard Delivery",
-    "shippingDescription": "Complimentary shipping across campus dorms and residential Israel.",
-    "payment": "Secure Payments",
-    "paymentDescription": "Visa, Mastercard, Bit, and verified Cash-on-Delivery options.",
-    "support": "24/7 Student Support",
-    "supportDescription": "Dedicated academic assistance hotline and active chat representatives.",
-    "returns": "14-Day Easy Returns",
-    "returnsDescription": "Hassle-free locker exchange drop-off with full money-back guarantee."
-  },
+ "features": {
+  "shipping": "Fast Delivery",
+  "shippingDescription": "Fast & reliable shipping",
+  "payment": "Secure Payments",
+  "paymentDescription": "Safe & easy checkout",
+  "support": "Customer Support",
+  "supportDescription": "We're here to help",
+  "returns": "Easy Returns",
+  "returnsDescription": "Hassle-free returns"
+},
   "home": {
     "categories": "Categories",
     "products": "Products",

@@ -1,204 +1,109 @@
+
 import { Box, Container, Typography, Grid } from "@mui/material";
-import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
-import PaymentIcon from "@mui/icons-material/Payment";
-import SupportAgentIcon from "@mui/icons-material/SupportAgent";
-import AssignmentReturnIcon from "@mui/icons-material/AssignmentReturn";
+import LocalShippingIcon from '@mui/icons-material/LocalShipping';
+import PaymentIcon from '@mui/icons-material/Payment';
+import SupportAgentIcon from '@mui/icons-material/SupportAgent';
+import AssignmentReturnIcon from '@mui/icons-material/AssignmentReturn';
 import { useTranslation } from "react-i18next";
 
 export default function Features() {
   const { t } = useTranslation();
 
-  return (
-    <Box sx={{ py: 4, bgcolor: "background.paper" }}>
-      <Container maxWidth="xl">
-        <Grid container spacing={3}>
+  const features = [
+    {
+      icon: LocalShippingIcon,
+      title: "features.shipping",
+      description: "features.shippingDescription",
+    },
+    {
+      icon: PaymentIcon,
+      title: "features.payment",
+      description: "features.paymentDescription",
+    },
+    {
+      icon: SupportAgentIcon,
+      title: "features.support",
+      description: "features.supportDescription",
+    },
+    {
+      icon: AssignmentReturnIcon,
+      title: "features.returns",
+      description: "features.returnsDescription",
+    },
+  ];
 
-          <Grid size={{ xs: 12, sm: 6, md: 3 }} sx={{ display: "flex" }}>
+return (
+  <Box
+    sx={{
+      py: 3,
+      bgcolor: "background.paper",
+    }}
+  >
+    <Container maxWidth="xl">
+      <Grid container spacing={3}>
+        {features.map((feature) => (
+          <Grid
+            key={feature.title}
+            size={{ xs: 12, sm: 6, md: 3 }}
+          >
             <Box
               sx={{
                 display: "flex",
                 alignItems: "center",
+                justifyContent: {
+                  xs: "flex-start",
+                  md: "center",
+                },
                 gap: 2,
-                bgcolor: "primary.light",
-                p: 2,
-                borderRadius: 2,
-                width: "100%",
               }}
             >
-              <LocalShippingOutlinedIcon
+              <Box
                 sx={{
-                  fontSize: 35,
-                  color: "primary.main",
-                  backgroundColor: "secondary.main",
-                  borderRadius: "20%",
-                  p: 1,
+                  width: 52,
+                  height: 52,
+                  borderRadius: "50%",
+                  bgcolor: "action.hover",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   flexShrink: 0,
                 }}
-              />
+              >
+                <feature.icon
+                  sx={{
+                    fontSize: 28,
+                    color: "primary.main",
+                  }}
+                />
+              </Box>
 
               <Box>
                 <Typography
-                  variant="subtitle1"
                   sx={{
                     fontWeight: 600,
+                    fontSize: 15,
                     color: "text.primary",
-                    fontSize: 16,
                   }}
                 >
-                  {t("features.shipping")}
+                  {t(feature.title)}
                 </Typography>
 
                 <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ fontSize: 12 }}
+                  sx={{
+                    fontSize: 12,
+                    color: "text.secondary",
+                    mt: 0.5,
+                  }}
                 >
-                  {t("features.shippingDescription")}
+                  {t(feature.description)}
                 </Typography>
               </Box>
             </Box>
           </Grid>
+        ))}
+      </Grid>
+    </Container>
+  </Box>
+);
 
-          <Grid size={{ xs: 12, sm: 6, md: 3 }} sx={{ display: "flex" }}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-                bgcolor: "primary.light",
-                p: 2,
-                borderRadius: 2,
-                width: "100%",
-              }}
-            >
-              <PaymentIcon
-                sx={{
-                  fontSize: 35,
-                  color: "primary.main",
-                  backgroundColor: "secondary.main",
-                  borderRadius: "20%",
-                  p: 1,
-                  flexShrink: 0,
-                }}
-              />
-
-              <Box>
-                <Typography
-                  variant="subtitle1"
-                  sx={{
-                    fontWeight: 600,
-                    color: "text.primary",
-                    fontSize: 16,
-                  }}
-                >
-                  {t("features.payment")}
-                </Typography>
-
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ fontSize: 12 }}
-                >
-                  {t("features.paymentDescription")}
-                </Typography>
-              </Box>
-            </Box>
-          </Grid>
-
-          <Grid size={{ xs: 12, sm: 6, md: 3 }} sx={{ display: "flex" }}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-                bgcolor: "primary.light",
-                p: 2,
-                borderRadius: 2,
-                width: "100%",
-              }}
-            >
-              <SupportAgentIcon
-                sx={{
-                  fontSize: 35,
-                  color: "primary.main",
-                  backgroundColor: "secondary.main",
-                  borderRadius: "20%",
-                  p: 1,
-                  flexShrink: 0,
-                }}
-              />
-
-              <Box>
-                <Typography
-                  variant="subtitle1"
-                  sx={{
-                    fontWeight: 600,
-                    color: "text.primary",
-                    fontSize: 16,
-                  }}
-                >
-                  {t("features.support")}
-                </Typography>
-
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ fontSize: 12 }}
-                >
-                  {t("features.supportDescription")}
-                </Typography>
-              </Box>
-            </Box>
-          </Grid>
-
-          <Grid size={{ xs: 12, sm: 6, md: 3 }} sx={{ display: "flex" }}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-                bgcolor: "primary.light",
-                p: 2,
-                borderRadius: 2,
-                width: "100%",
-              }}
-            >
-              <AssignmentReturnIcon
-                sx={{
-                  fontSize: 35,
-                  color: "primary.main",
-                  backgroundColor: "secondary.main",
-                  borderRadius: "20%",
-                  p: 1,
-                  flexShrink: 0,
-                }}
-              />
-
-              <Box>
-                <Typography
-                  variant="subtitle1"
-                  sx={{
-                    fontWeight: 600,
-                    color: "text.primary",
-                    fontSize: 16,
-                  }}
-                >
-                  {t("features.returns")}
-                </Typography>
-
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ fontSize: 12 }}
-                >
-                  {t("features.returnsDescription")}
-                </Typography>
-              </Box>
-            </Box>
-          </Grid>
-
-        </Grid>
-      </Container>
-    </Box>
-  );
 }
