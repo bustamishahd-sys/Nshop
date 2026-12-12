@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router";
 import { UseProducts } from "../../hooks/UseProducts";
 import Products from "../../components/Products/Products";
+import ProductFilters from "../../components/Products/ProductFilters";
 import CircularProgress from "@mui/material/CircularProgress";
 import Alert from "@mui/material/Alert";
 import { useTranslation } from "react-i18next";
@@ -9,6 +10,8 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
 
 export default function ProductsPage() {
 
@@ -25,7 +28,7 @@ export default function ProductsPage() {
 
   const minPrice = searchParams.get("minPrice") || "";
   const maxPrice = searchParams.get("maxPrice") || "";
-
+ const search = searchParams.get("search") || "";
   const { data, isPending, isError } = UseProducts(
     categoryId,
     page,
@@ -33,7 +36,8 @@ export default function ProductsPage() {
     sortBy,
     ascending,
     minPrice || undefined,
-    maxPrice || undefined
+    maxPrice || undefined,
+     search || undefined
   );
 
   const handleSort = (event) => {
@@ -62,73 +66,75 @@ export default function ProductsPage() {
     : 0;
 
   return (
-    <>
-      <Container maxWidth="xl">
-        <Box
-          sx={{
+    <Container maxWidth="xl" sx={{ py: 4 }}>
+
+      <Grid container spacing={3}>
+
+        <Grid size={{ xs: 12, md: 3 }}>
+
+          <ProductFilters
+            categoryId={categoryId}
+            minPrice={minPrice}
+            maxPrice={maxPrice}
+            handlePrice={handlePrice}
+
+          />
+
+        </Grid>
+
+      
+        <Grid size={{ xs: 12, md: 9 }}>
+
+          <Box sx={{
             display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
             flexWrap: "wrap",
             gap: 2,
-            mt: 4
-          }}
-        >
+            mb: 3
+          }}>
 
-          <TextField
-            label={t("products.minPrice")}
-            name="minPrice"
-            type="number"
-            size="small"
-            value={minPrice}
-            onChange={handlePrice}
-            sx={{ width: { xs: "100%", sm: 150 } }}
-          />
+            <Typography color="text.secondary">
+              {data?.totalCount || 0} Products found
+            </Typography>
 
-          <TextField
-            label={t("products.maxPrice")}
-            name="maxPrice"
-            type="number"
-            size="small"
-            value={maxPrice}
-            onChange={handlePrice}
-            sx={{ width: { xs: "100%", sm: 150 } }}
-          />
+            <TextField
+              select
+              label={t("products.sortBy")}
+              value={`${sortBy}-${ascending}`}
+              onChange={handleSort}
+              size="small"
+              sx={{ width: 220 }}
+            >
 
-          <TextField
-            select
-            label={t("products.sortBy")}
-            value={`${sortBy}-${ascending}`}
-            onChange={handleSort}
-            size="small"
-            sx={{ width: { xs: "100%", sm: 240 } }}
-          >
-            <MenuItem value="name-true">
-              {t("products.nameAsc")}
-            </MenuItem>
+              <MenuItem value="name-true">
+                {t("products.nameAsc")}
+              </MenuItem>
 
-            <MenuItem value="name-false">
-              {t("products.nameDesc")}
-            </MenuItem>
+              <MenuItem value="name-false">
+                {t("products.nameDesc")}
+              </MenuItem>
 
-            <MenuItem value="price-true">
-              {t("products.priceAsc")}
-            </MenuItem>
+              <MenuItem value="price-true">
+                {t("products.priceAsc")}
+              </MenuItem>
 
-            <MenuItem value="price-false">
-              {t("products.priceDesc")}
-            </MenuItem>
+              <MenuItem value="price-false">
+                {t("products.priceDesc")}
+              </MenuItem>
 
-            <MenuItem value="rate-false">
-              {t("products.rateDesc")}
-            </MenuItem>
+              <MenuItem value="rate-false">
+                {t("products.rateDesc")}
+              </MenuItem>
 
-            <MenuItem value="rate-true">
-              {t("products.rateAsc")}
-            </MenuItem>
-          </TextField>
+              <MenuItem value="rate-true">
+                {t("products.rateAsc")}
+              </MenuItem>
 
-        </Box>
+            </TextField>
 
-        <Box sx={{ mt: 3 }}>
+          </Box>
+
           {isPending ? (
             <CircularProgress />
           ) : isError ? (
@@ -139,35 +145,37 @@ export default function ProductsPage() {
             <Alert severity="info">
               {t("home.noProducts")}
             </Alert>
-          ) : null}
-        </Box>
-      </Container>
+          ) : (
+            <Products
+              title={t("home.products")}
+              products={data?.data}
+            />
+          )}
+          {totalPages > 1 && (
+            <Box sx={{
+              display: "flex",
+              justifyContent: "center",
+              my: 4
+            }}>
 
-      <Products
-        title={t("home.products")}
-        products={data?.data}
-      />
+              <Pagination
+                count={totalPages}
+                page={page}
+                color="primary"
+                onChange={(event, value) => {
+                  const params = new URLSearchParams(searchParams);
+                  params.set("page", value);
+                  setSearchParams(params);
+                }}
+              />
 
-      {totalPages > 1 && (
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            my: 4
-          }}
-        >
-          <Pagination
-            count={totalPages}
-            page={page}
-            color="primary"
-            onChange={(event, value) => {
-              const params = new URLSearchParams(searchParams);
-              params.set("page", value);
-              setSearchParams(params);
-            }}
-          />
-        </Box>
-      )}
-    </>
+            </Box>
+          )}
+
+        </Grid>
+
+      </Grid>
+
+    </Container>
   );
 }

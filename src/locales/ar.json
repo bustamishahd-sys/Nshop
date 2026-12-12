@@ -70,7 +70,9 @@
    "rateDesc": "الأعلى تقييماً",
    "rateAsc": "الأقل تقييماً",
    "minPrice": "أقل سعر",
-   "maxPrice": "أعلى سعر"
+   "maxPrice": "أعلى سعر",
+   "allCategories": "جميع الأصناف",
+   "filters": "تصفية المنتجات"
   },
   "productDetails": {
     "title": "تفاصيل المنتج",
@@ -110,21 +112,17 @@
     "confirmClear": "هل أنت متأكد من تفريغ السلة؟",
     "loginRequired": "يرجى تسجيل الدخول لعرض سلة التسوق"
   },
-  "checkout": {
-    "title": "إتمام الطلب",
-    "orderSummary": "ملخص الطلب",
-    "shippingAddress": "عنوان التوصيل",
-    "address": "العنوان",
-    "city": "المدينة",
-    "phone": "رقم الهاتف",
-    "paymentMethod": "طريقة الدفع",
-    "cash": "الدفع عند الاستلام",
-    "visa": "البطاقة الائتمانية",
-    "placeOrder": "تأكيد الطلب",
-    "total": "المجموع",
-    "success": "تم إرسال الطلب بنجاح",
-    "error": "فشل إرسال الطلب"
-  },
+ "checkout": {
+  "title": "إتمام الطلب",
+  "orderSummary": "ملخص الطلب",
+  "paymentMethod": "طريقة الدفع",
+  "cash": "الدفع عند الاستلام",
+  "visa": "بطاقة فيزا",
+  "processing": "جاري معالجة الطلب...",
+  "placeOrder": "تأكيد الطلب",
+  "success": "تم تقديم الطلب بنجاح",
+  "error": "فشل في تقديم الطلب"
+},
   "orders": {
     "title": "طلباتي",
     "orderId": "رقم الطلب",
@@ -218,7 +216,19 @@
     "save": "حفظ التغييرات",
     "success": "تم تحديث الحساب بنجاح",
     "error": "فشل تحديث الحساب",
-    "loadError": "فشل تحميل معلومات الحساب"
+    "loadError": "فشل تحميل معلومات الحساب",
+    "myInformation": "معلوماتي الشخصية",
+   "myOrders": "طلباتي",
+    "settings": "الإعدادات",
+   "totalOrders": "إجمالي الطلبات",
+   "order": "طلب",
+   "orderDate": "تاريخ الطلب",
+   "totalAmount": "المبلغ الإجمالي",
+  "paymentStatus": "حالة الدفع",
+   "unknown": "غير معروف",
+   "personalDetails": "المعلومات الشخصية",
+  "mobilePhone": "رقم الهاتف"
+
   },
   "validation": {
   "required": "هذا الحقل مطلوب",
@@ -261,13 +271,18 @@
     "notFound": "الصفحة غير موجودة",
     "backToHome": "العودة للرئيسية"
   },
-  "footer": {
-    "about": "من نحن",
-    "contact": "تواصل معنا",
-    "quickLinks": "روابط سريعة",
-    "customerService": "خدمة العملاء",
-    "privacyPolicy": "سياسة الخصوصية",
-    "terms": "الشروط والأحكام",
-    "copyright": "جميع الحقوق محفوظة"
-  }
+ "footer": {
+  "description": "كل ما تحتاجه في مكان واحد. وجهتك للتسوق الإلكتروني اليومي.",
+  "categories": "الأقسام",
+  "mobiles": "الهواتف المحمولة",
+  "clothes": "الملابس",
+  "electronics": "الإلكترونيات",
+  "shoes": "الأحذية",
+  "quickLinks": "روابط سريعة",
+  "myAccount": "حسابي",
+  "shoppingCart": "سلة التسوق",
+  "contactUs": "تواصل معنا",
+  "palestine": "فلسطين",
+  "rights": "جميع الحقوق محفوظة."
+}
 }

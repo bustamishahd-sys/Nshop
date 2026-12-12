@@ -6,8 +6,6 @@ import Container from "@mui/material/Container";
 import Button from "@mui/material/Button";
 import { NavLink, useNavigate } from "react-router";
 import TextField from "@mui/material/TextField";
-import InputAdornment from "@mui/material/InputAdornment";
-import SearchIcon from "@mui/icons-material/Search";
 import IconButton from "@mui/material/IconButton";
 import Badge from "@mui/material/Badge";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
@@ -22,17 +20,17 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { useLanguageStore } from "../store/languageStore";
 import { useTranslation } from "react-i18next";
-
+import useProfile from "../hooks/useProfile";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
   const { t, i18n } = useTranslation();
 
   const token = useAuthStore((state) => state.token);
-  const userName = useAuthStore((state) => state.userName);
   const logout = useAuthStore((state) => state.logout);
-
+  const { data } = useProfile();
   const toggleMode = useThemeStore((state) => state.toggleMode);
   const mode = useThemeStore((state) => state.mode);
 
@@ -53,7 +51,7 @@ export default function Navbar() {
 
   const closeDrawer = () => setOpen(false);
 
-  const accountName = userName || t("nav.account");
+  const accountName = data?.fullName || t("nav.account");
 
   const navButtonStyle = {
     textTransform: "none",
@@ -61,7 +59,9 @@ export default function Navbar() {
     fontWeight: 600,
     fontSize: "14px",
   };
-
+ const handleSearch = () => {
+  navigate(`/products?search=${encodeURIComponent(search)}`);
+  };
   return (
     <>
       <AppBar
@@ -136,29 +136,27 @@ export default function Navbar() {
             </Box>
 
             {/* Search */}
-            <TextField
-              size="small"
-              placeholder={t("nav.search")}
-              sx={{
-                display: { xs: "none", md: "flex" },
-                flexGrow: 1,
-                ml: 3,
-                "& .MuiOutlinedInput-root": {
-                  bgcolor: "primary.light",
-                  borderRadius: 2,
-                },
-              }}
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <SearchIcon />
-                    </InputAdornment>
-                  ),
-                },
-              }}
-            />
+           <TextField
+  size="small"
+  placeholder={t("nav.search")}
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+  onKeyDown={(e) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  }}
+  sx={{
+    display: { xs: "none", md: "flex" },
+    flexGrow: 1,
+    ml: 3,
+    "& .MuiOutlinedInput-root": {
+      bgcolor: "primary.light",
+      borderRadius: 2,
+    },
+  }}
 
+/>
             {/* Dark Mode / Light Mode */}
             <IconButton
               onClick={toggleMode}

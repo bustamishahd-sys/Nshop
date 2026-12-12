@@ -1,5 +1,7 @@
 import { createTheme } from '@mui/material/styles';
-
+import '@fontsource/cairo/400.css';
+import '@fontsource/cairo/600.css';
+import '@fontsource/cairo/700.css';
 const lightPalette = {
   mode: 'light',
   primary: {
@@ -46,12 +48,16 @@ const darkPalette = {
   },
   divider: '#334155',
 };
-export const getTheme = (mode) => {
+export const getTheme = (mode, language) => {
   return createTheme({
+
     palette: mode === 'light' ? lightPalette : darkPalette,
 
     typography: {
-      fontFamily: 'Roboto, Arial, sans-serif',
+      fontFamily: language === 'ar'
+        ? 'Cairo, sans-serif'
+        : 'Roboto, Arial, sans-serif',
+
       button: {
         textTransform: 'none',
         fontWeight: 600,
@@ -61,10 +67,15 @@ export const getTheme = (mode) => {
     shape: {
       borderRadius: 8,
     },
+
     components: {
       MuiTextField: {
         defaultProps: {
           fullWidth: true,
-          margin: 'normal',}
-    }}});
+          margin: 'normal',
+        }
+      }
+    }
+
+  });
 };

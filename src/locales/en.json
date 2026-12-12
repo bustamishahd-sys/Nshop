@@ -70,7 +70,9 @@
   "rateDesc": "Highest Rated",
   "rateAsc": "Lowest Rated",
   "minPrice": "Min Price",
-  "maxPrice": "Max Price"
+  "maxPrice": "Max Price",
+  "allCategories": "All Categories",
+  "filters": "Filters"
 },
   "productDetails": {
     "title": "Product Details",
@@ -110,21 +112,17 @@
     "confirmClear": "Are you sure you want to clear your cart?",
     "loginRequired": "Please log in to view your cart"
   },
-  "checkout": {
-    "title": "Checkout",
-    "orderSummary": "Order Summary",
-    "shippingAddress": "Shipping Address",
-    "address": "Address",
-    "city": "City",
-    "phone": "Phone Number",
-    "paymentMethod": "Payment Method",
-    "cash": "Cash on Delivery",
-    "visa": "Credit Card",
-    "placeOrder": "Place Order",
-    "total": "Total",
-    "success": "Order placed successfully",
-    "error": "Failed to place order"
-  },
+ "checkout": {
+  "title": "Checkout",
+  "orderSummary": "Order Summary",
+  "paymentMethod": "Payment Method",
+  "cash": "Cash on Delivery",
+  "visa": "Visa",
+  "processing": "Processing...",
+  "placeOrder": "Place Order",
+  "success": "Order placed successfully",
+  "error": "Failed to place order"
+},
   "orders": {
     "title": "My Orders",
     "orderId": "Order ID",
@@ -216,8 +214,15 @@
     "edit": "Edit Profile",
     "save": "Save Changes",
     "success": "Profile updated successfully",
-    "error": "Failed to update profile",
-    "loadError": "Failed to load profile"
+   "totalOrders": "Total Orders",
+   "order": "Order",
+   "orderDate": "Order Date",
+   "totalAmount": "Total Amount",
+   "paymentStatus": "Payment Status",
+   "unknown": "Unknown",
+   "error": "Error loading data",
+   "personalDetails": "Personal Details",
+  "mobilePhone": "Mobile Phone"
   },
 "validation": {
   "required": "This field is required",
@@ -260,13 +265,18 @@
     "notFound": "Page Not Found",
     "backToHome": "Back to Home"
   },
-  "footer": {
-    "about": "About Us",
-    "contact": "Contact Us",
-    "quickLinks": "Quick Links",
-    "customerService": "Customer Service",
-    "privacyPolicy": "Privacy Policy",
-    "terms": "Terms and Conditions",
-    "copyright": "All rights reserved"
-  }
+ "footer": {
+  "description": "Everything You Need, One Place. Your online destination for everyday shopping.",
+  "categories": "Categories",
+  "mobiles": "Mobiles",
+  "clothes": "Clothes",
+  "electronics": "Electronics",
+  "shoes": "Shoes",
+  "quickLinks": "Quick Links",
+  "myAccount": "My Account",
+  "shoppingCart": "Shopping Cart",
+  "contactUs": "Contact Us",
+  "palestine": "Palestine",
+  "rights": "All rights reserved."
+}
 }

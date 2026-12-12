@@ -14,8 +14,8 @@ import { useEffect } from 'react'
 export default function App() {
   const queryClient = new QueryClient()
   const mode = useThemeStore((state) => state.mode) 
-  const theme = getTheme(mode)
   const language = useLanguageStore((state) => state.language);
+  const theme = getTheme(mode, language);
   useEffect(() => {
 i18n.changeLanguage(language); 
 document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';

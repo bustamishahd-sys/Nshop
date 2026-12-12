@@ -42,16 +42,16 @@ export default function Checkout() {
           return;
         }
 
-        toast.success("Order placed successfully");
+        toast.success(t("checkout.success"));
       },
 
       onError: (error) => {
-  console.log("Full Error:", error);
-  console.log("Status:", error.response?.status);
-  console.log("Response:", error.response?.data);
+        console.log("Full Error:", error);
+        console.log("Status:", error.response?.status);
+        console.log("Response:", error.response?.data);
 
-  toast.error("Failed to place order");
-}
+        toast.error(t("checkout.error"));
+      }
 
     });
   };
@@ -71,8 +71,8 @@ export default function Checkout() {
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
 
-      <Typography variant="h4" sx={{ mb: 3 }}>
-        Checkout
+      <Typography variant="h4" sx={{ mb: 3, fontWeight: "bold" }}>
+        {t("checkout.title")}
       </Typography>
 
       <Box
@@ -86,7 +86,7 @@ export default function Checkout() {
         <Paper sx={{ p: 3, flex: 1 }}>
 
           <Typography variant="h5" sx={{ mb: 2 }}>
-            Order Summary
+            {t("checkout.orderSummary")}
           </Typography>
 
           {data?.items?.map((item) => (
@@ -119,7 +119,7 @@ export default function Checkout() {
           <FormControl component="fieldset">
 
             <FormLabel component="legend">
-              Payment Method
+              {t("checkout.paymentMethod")}
             </FormLabel>
 
             <RadioGroup
@@ -132,13 +132,13 @@ export default function Checkout() {
               <FormControlLabel
                 value="Cash"
                 control={<Radio />}
-                label="Cash on Delivery"
+                label={t("checkout.cash")}
               />
 
               <FormControlLabel
                 value="Visa"
                 control={<Radio />}
-                label="Visa"
+                label={t("checkout.visa")}
               />
 
             </RadioGroup>
@@ -153,8 +153,8 @@ export default function Checkout() {
             disabled={isPlacingOrder}
           >
             {isPlacingOrder
-              ? "Processing..."
-              : "Place Order"}
+              ? t("checkout.processing")
+              : t("checkout.placeOrder")}
           </Button>
 
         </Paper>

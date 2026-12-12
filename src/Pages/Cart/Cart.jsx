@@ -11,7 +11,7 @@ import useClearCart from '../../hooks/useClearCart';
 import { toast } from 'react-toastify';
 import ClearIcon from '@mui/icons-material/Clear';
 import { useTranslation } from 'react-i18next';
-
+import Container from '@mui/material/Container';
 export default function Cart() {
 
   const { t } = useTranslation();
@@ -56,13 +56,15 @@ export default function Cart() {
     });
   };
 
-  return (
+return (
+  <Container maxWidth="xl" sx={{ my: 4 }}>
+
     <Box sx={{
       display: 'grid',
       gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' },
-      gap: 4,
-      mt: 4
+      gap: 4
     }}>
+
       <Box>
         <Box sx={{
           display: 'flex',
@@ -70,7 +72,8 @@ export default function Cart() {
           alignItems: 'center',
           mb: 2
         }}>
-          <Typography variant="h5">
+
+          <Typography variant="h5" fontWeight="bold">
             {t("cart.title")}
           </Typography>
 
@@ -82,16 +85,21 @@ export default function Cart() {
           >
             {t("cart.clearCart")}
           </Button>
+
         </Box>
 
         {data.items.map((item) => (
           <CartItem key={item.productId} item={item} />
         ))}
+
       </Box>
 
       <Box>
         <CartSummary totalPrice={data.cartTotal} />
       </Box>
+
     </Box>
-  );
+
+  </Container>
+);
 }
