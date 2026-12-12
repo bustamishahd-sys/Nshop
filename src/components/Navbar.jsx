@@ -15,7 +15,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import Drawer from "@mui/material/Drawer";
 import { useState } from "react";
 import { useAuthStore } from "../store/useAuthStore";
-import { useThemeStore } from "../store/themestore";
+import { useThemeStore } from "../store/themeStore.js";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { useLanguageStore } from "../store/languageStore";
