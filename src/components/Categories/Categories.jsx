@@ -12,7 +12,7 @@ export default function Categories({ categories }) {
   return (
     <Box
       sx={{
-        py: 4,
+        py: { xs: 4, md: 6 },
         bgcolor: 'background.default',
       }}
     >
@@ -22,19 +22,23 @@ export default function Categories({ categories }) {
           component="h2"
           color="text.primary"
           sx={{
-            mb: 2,
-            fontSize: 32,
-            fontWeight: 'bold',
+            mb: 3,
+            fontSize: { xs: 24, md: 28 },
+            fontWeight: 700,
           }}
         >
           {t("home.categories")}
         </Typography>
 
-        <Grid container spacing={3}>
-          {categories.map((category) => (
+        <Grid
+          container
+          columns={{ xs: 4, sm: 6, md: 10, lg: 14 }}
+          spacing={{ xs: 1.5, md: 2 }}
+        >
+          {categories?.map((category) => (
             <Grid
               key={category.id}
-              size={{ xs: 12, sm: 6, md: 3 }}
+              size={2}
             >
               <CategoryItem category={category} />
             </Grid>

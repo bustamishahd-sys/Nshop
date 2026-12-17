@@ -10,35 +10,81 @@ export default function CategoryItem({ category }) {
     <Card
       sx={{
         width: "100%",
-        bgcolor: "primary.light",
-        borderRadius: 2,
+        height: "100%",
+        bgcolor: "background.paper",
+        borderRadius: 3,
+        border: "1px solid",
+        borderColor: "divider",
         boxShadow: "none",
         backgroundImage: "none",
+        transition: "all 0.3s ease",
+
+        "&:hover": {
+          borderColor: "primary.main",
+          transform: "translateY(-4px)",
+          boxShadow: 2,
+        },
+
+        "&:hover .category-image": {
+          transform: "scale(1.08)",
+        },
       }}
     >
-      <CardActionArea component={Link} to={`/products?categoryId=${category.id}`}>
-
+      <CardActionArea
+        component={Link}
+        to={`/products?categoryId=${category.id}`}
+        sx={{
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          p: 2,
+        }}
+      >
         <CardMedia
+          className="category-image"
           component="img"
           image={category.image}
           alt={category.name}
           sx={{
-            height: 140,
+            width: "100%",
+            height: { xs: 90, md: 110 },
             objectFit: "contain",
-            p: 2,
+            borderRadius: 2,
+            transition: "transform 0.3s ease",
           }}
         />
 
-        <CardContent sx={{ textAlign: "center" }}>
+        <CardContent
+          sx={{
+            textAlign: "center",
+            p: 0,
+            pt: 2,
+          }}
+        >
           <Typography
-            variant="h6"
-            component="div"
+            component="h3"
             color="text.primary"
+            sx={{
+              fontSize: { xs: 14, md: 15 },
+              fontWeight: 600,
+            }}
           >
             {category.name}
           </Typography>
-        </CardContent>
 
+          {category.productsCount != null && (
+            <Typography
+              color="text.secondary"
+              sx={{
+                fontSize: 12,
+                mt: 0.5,
+              }}
+            >
+              {category.productsCount}
+            </Typography>
+          )}
+        </CardContent>
       </CardActionArea>
     </Card>
   );

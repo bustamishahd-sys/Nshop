@@ -47,53 +47,25 @@ return (
             size={{ xs: 12, sm: 6, md: 3 }}
           >
             <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: {
-                  xs: "flex-start",
-                  md: "center",
-                },
-                gap: 2,
-              }}
+              sx={{ display: "flex", alignItems: "center", justifyContent: { xs: "flex-start", md: "center" }, gap: 2, }}
             >
               <Box
-                sx={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: "50%",
-                  bgcolor: "action.hover",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
+               sx={{ width: 52, height: 52, borderRadius: "50%", bgcolor: "action.hover", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
               >
                 <feature.icon
-                  sx={{
-                    fontSize: 28,
-                    color: "primary.main",
-                  }}
+                  sx={{ fontSize: 28, color: "primary.main" }}
                 />
               </Box>
 
               <Box>
                 <Typography
-                  sx={{
-                    fontWeight: 600,
-                    fontSize: 15,
-                    color: "text.primary",
-                  }}
+                  sx={{ fontWeight: 600, fontSize: 15, color: "text.primary" }}
                 >
                   {t(feature.title)}
                 </Typography>
 
                 <Typography
-                  sx={{
-                    fontSize: 12,
-                    color: "text.secondary",
-                    mt: 0.5,
-                  }}
+                  sx={{ fontSize: 12, color: "text.secondary", mt: 0.5 }}
                 >
                   {t(feature.description)}
                 </Typography>

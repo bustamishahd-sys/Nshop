@@ -222,7 +222,11 @@
    "unknown": "Unknown",
    "error": "Error loading data",
    "personalDetails": "Personal Details",
-  "mobilePhone": "Mobile Phone"
+  "mobilePhone": "Mobile Phone",
+   "loadError": "Failed to load profile information",
+  "myInformation": "My Information",
+ "myOrders": "My Orders",
+ "settings": "Settings"
   },
 "validation": {
   "required": "This field is required",

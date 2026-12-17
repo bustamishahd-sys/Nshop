@@ -21,6 +21,9 @@ import LightModeIcon from "@mui/icons-material/LightMode";
 import { useLanguageStore } from "../store/languageStore";
 import { useTranslation } from "react-i18next";
 import useProfile from "../hooks/useProfile";
+import SearchIcon from "@mui/icons-material/Search";
+import InputAdornment from "@mui/material/InputAdornment";
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -31,6 +34,7 @@ export default function Navbar() {
   const token = useAuthStore((state) => state.token);
   const logout = useAuthStore((state) => state.logout);
   const { data } = useProfile();
+
   const toggleMode = useThemeStore((state) => state.toggleMode);
   const mode = useThemeStore((state) => state.mode);
 
@@ -53,15 +57,43 @@ export default function Navbar() {
 
   const accountName = data?.fullName || t("nav.account");
 
+  const handleSearch = () => {
+    navigate(`/products?search=${encodeURIComponent(search)}`);
+  };
+
   const navButtonStyle = {
     textTransform: "none",
-    color: "text.primary",
+    color: "text.secondary",
     fontWeight: 600,
-    fontSize: "14px",
+    fontSize: "15px",
+    borderRadius: 0,
+    borderBottom: "2px solid transparent",
+    px: 1.5,
+    py: 1,
+
+    "&:hover": {
+      color: "primary.main",
+      bgcolor: "transparent",
+    },
+
+    "&.active": {
+      color: "primary.main",
+      borderBottomColor: "primary.main",
+    },
   };
- const handleSearch = () => {
-  navigate(`/products?search=${encodeURIComponent(search)}`);
+
+  const iconButtonStyle = {
+    color: "text.primary",
+    width: 40,
+    height: 40,
+    flexShrink: 0,
+
+    "&:hover": {
+      bgcolor: "action.hover",
+      color: "primary.main",
+    },
   };
+
   return (
     <>
       <AppBar
@@ -70,25 +102,34 @@ export default function Navbar() {
           bgcolor: "background.paper",
           color: "text.primary",
           backgroundImage: "none",
-          boxShadow: 1,
+          boxShadow: "none",
+          borderBottom: "1px solid",
+          borderColor: "divider",
         }}
       >
         <Container maxWidth="xl">
-          <Toolbar sx={{ gap: 1 }}>
+          <Toolbar
+            disableGutters
+            sx={{
+              gap: { xs: 1, md: 2 },
+              minHeight: { xs: 64, md: 80 },
+            }}
+          >
+            {/* Logo & Mobile Menu */}
 
-            {/* Logo and Mobile Menu */}
             <Box
               sx={{
                 display: "flex",
                 alignItems: "center",
                 gap: 1,
+                flexShrink: 0,
               }}
             >
               <IconButton
                 onClick={() => setOpen(true)}
                 sx={{
+                  ...iconButtonStyle,
                   display: { xs: "flex", md: "none" },
-                  color: "text.primary",
                 }}
                 aria-label={t("nav.openMenu")}
               >
@@ -101,20 +142,26 @@ export default function Navbar() {
                 variant="h6"
                 sx={{
                   color: "primary.main",
-                  fontWeight: "bold",
+                  fontWeight: 800,
+                  fontSize: { xs: "20px", md: "26px" },
+                  letterSpacing: "1px",
                   textDecoration: "none",
+                  flexShrink: 0,
                 }}
               >
                 NEXORA
               </Typography>
             </Box>
 
-            {/* Desktop Navigation */}
+            {/* Navigation Links */}
+
             <Box
               sx={{
                 display: { xs: "none", md: "flex" },
+                alignItems: "center",
                 gap: 1,
-                ml: 3,
+                marginInlineStart: { md: 1, lg: 3 },
+                flexShrink: 0,
               }}
             >
               <Button
@@ -135,180 +182,297 @@ export default function Navbar() {
               </Button>
             </Box>
 
-            {/* Search */}
-           <TextField
-  size="small"
-  placeholder={t("nav.search")}
-  value={search}
-  onChange={(e) => setSearch(e.target.value)}
-  onKeyDown={(e) => {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
-  }}
-  sx={{
-    display: { xs: "none", md: "flex" },
-    flexGrow: 1,
-    ml: 3,
-    "& .MuiOutlinedInput-root": {
-      bgcolor: "primary.light",
-      borderRadius: 2,
-    },
-  }}
+            {/* Search Bar */}
 
-/>
-            {/* Dark Mode / Light Mode */}
-            <IconButton
-              onClick={toggleMode}
-              sx={{
-                color: "inherit",
+            <TextField
+              size="small"
+              placeholder={t("nav.search")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  handleSearch();
+                }
               }}
-              aria-label={t("nav.toggleTheme")}
-            >
-              {mode === "light" ? (
-                <DarkModeIcon />
-              ) : (
-                <LightModeIcon />
-              )}
-            </IconButton>
-
-            {/* Language Toggle */}
-            <Button
-              onClick={handleLanguageChange}
-              sx={{
-                color: "inherit",
-                textTransform: "none",
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <IconButton
+                        onClick={handleSearch}
+                        size="small"
+                        aria-label={t("nav.search")}
+                        sx={{ color: "text.secondary" }}
+                      >
+                        <SearchIcon sx={{ fontSize: 20 }} />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
               }}
-              aria-label={t("nav.toggleLanguage")}
-            >
-              {t("nav.switchLanguage")}
-            </Button>
-
-            <Box sx={{ flexGrow: { xs: 1, md: 0 } }} />
-
-            {/* Shopping Cart */}
-            <IconButton
-              component={NavLink}
-              to="/Cart"
               sx={{
-                ml: { xs: 0, md: 2 },
-                color: "text.primary",
-              }}
-              aria-label={t("nav.shoppingCart")}
-            >
-              <Badge color="primary">
-                <ShoppingBagOutlinedIcon />
-              </Badge>
-            </IconButton>
+                display: { xs: "none", md: "flex" },
+                flex: 1,
+                minWidth: 0,
+                maxWidth: 480,
+                mx: "auto",
 
-            {/* Desktop Authentication */}
-            {token ? (
-              <Box
-                sx={{
-                  display: { xs: "none", md: "flex" },
-                  alignItems: "center",
-                  gap: 1,
-                  ml: 2,
-                }}
+                "& .MuiOutlinedInput-root": {
+                  bgcolor: "action.hover",
+                  borderRadius: 2,
+                  height: 44,
+
+                  "& fieldset": {
+                    borderColor: "transparent",
+                  },
+
+                  "&:hover fieldset": {
+                    borderColor: "divider",
+                  },
+
+                  "&.Mui-focused fieldset": {
+                    borderColor: "primary.main",
+                    borderWidth: 1,
+                  },
+                },
+
+                "& .MuiInputBase-input": {
+                  fontSize: "14px",
+                },
+              }}
+            />
+
+            <Box sx={{ flexGrow: 1 }} />
+
+            {/* Navbar Actions */}
+
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: { xs: 0, md: 1 },
+                flexShrink: 0,
+              }}
+            >
+              {/* Theme */}
+
+              <IconButton
+                onClick={toggleMode}
+                sx={iconButtonStyle}
+                aria-label={t("nav.toggleTheme")}
               >
-                <Button
-                  component={NavLink}
-                  to="/profile"
+                {mode === "light" ? (
+                  <DarkModeIcon sx={{ fontSize: 21 }} />
+                ) : (
+                  <LightModeIcon sx={{ fontSize: 21 }} />
+                )}
+              </IconButton>
+
+              {/* Language */}
+
+              <Button
+                onClick={handleLanguageChange}
+                sx={{
+                  color: "text.primary",
+                  textTransform: "none",
+                  fontWeight: 600,
+                  fontSize: "14px",
+                  minWidth: 0,
+                  px: { xs: 0.5, md: 1.5 },
+                  whiteSpace: "nowrap",
+
+                  "&:hover": {
+                    color: "primary.main",
+                    bgcolor: "action.hover",
+                  },
+                }}
+                aria-label={t("nav.toggleLanguage")}
+              >
+                {t("nav.switchLanguage")}
+              </Button>
+
+              {/* Shopping Cart */}
+
+              <IconButton
+                component={NavLink}
+                to="/Cart"
+                sx={iconButtonStyle}
+                aria-label={t("nav.shoppingCart")}
+              >
+                <Badge color="primary">
+                  <ShoppingBagOutlinedIcon
+                    sx={{ fontSize: 23 }}
+                  />
+                </Badge>
+              </IconButton>
+
+              {/* Account */}
+
+              {token ? (
+                <Box
                   sx={{
-                    display: "flex",
+                    display: { xs: "none", md: "flex" },
                     alignItems: "center",
                     gap: 1,
-                    textTransform: "none",
-                    color: "text.primary",
-                    fontWeight: 600,
+                    marginInlineStart: 1,
                   }}
                 >
-                  <Avatar
+                  <Button
+                    component={NavLink}
+                    to="/profile"
                     sx={{
-                      width: 30,
-                      height: 30,
-                      bgcolor: "secondary.main",
-                      color: "primary.main",
-                      fontSize: "14px",
-                    }}
-                  >
-                    {accountName.charAt(0).toUpperCase()}
-                  </Avatar>
-
-                  <Typography
-                    sx={{
-                      fontSize: "14px",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1,
+                      textTransform: "none",
+                      color: "text.primary",
                       fontWeight: 600,
+                      borderRadius: 2,
+                      px: 1,
                     }}
                   >
-                    {accountName}
-                  </Typography>
-                </Button>
+                    <Avatar
+                      sx={{
+                        width: 34,
+                        height: 34,
+                        bgcolor: "secondary.main",
+                        color: "primary.main",
+                        fontSize: "15px",
+                        fontWeight: 700,
+                      }}
+                    >
+                      {accountName.charAt(0).toUpperCase()}
+                    </Avatar>
 
+                    <Typography
+                      noWrap
+                      sx={{
+                        fontSize: "14px",
+                        fontWeight: 600,
+                        maxWidth: 120,
+                        display: { xs: "none", lg: "block" },
+                      }}
+                    >
+                      {accountName}
+                    </Typography>
+                  </Button>
+
+                  <IconButton
+                    onClick={handleLogout}
+                    aria-label={t("nav.logout")}
+                    title={t("nav.logout")}
+                    sx={{
+                      ...iconButtonStyle,
+                      color: "primary.main",
+                    }}
+                  >
+                    <LogoutIcon sx={{ fontSize: 21 }} />
+                  </IconButton>
+                </Box>
+              ) : (
                 <Button
-                  onClick={handleLogout}
-                  startIcon={<LogoutIcon />}
+                  component={NavLink}
+                  to="/login"
+                  variant="contained"
+                  disableElevation
                   sx={{
                     textTransform: "none",
-                    color: "primary.main",
                     fontSize: "14px",
                     fontWeight: 600,
+                    px: 3,
+                    py: 1,
+                    borderRadius: 2,
                     whiteSpace: "nowrap",
+                    marginInlineStart: 1,
+                    display: { xs: "none", md: "flex" },
                   }}
                 >
-                  {t("nav.logout")}
+                  {t("nav.login")}
                 </Button>
-              </Box>
-            ) : (
-              <Button
-                component={NavLink}
-                to="/login"
-                sx={{
-                  textTransform: "none",
-                  color: "primary.main",
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  ml: 2,
-                  whiteSpace: "nowrap",
-                  display: { xs: "none", md: "flex" },
-                }}
-              >
-                {t("nav.login")}
-              </Button>
-            )}
+              )}
+            </Box>
           </Toolbar>
         </Container>
       </AppBar>
 
       {/* Mobile Drawer */}
+
       <Drawer
-        anchor="left"
+        anchor={i18n.dir() === "rtl" ? "right" : "left"}
         open={open}
         onClose={closeDrawer}
       >
         <Box
           sx={{
-            width: 250,
+            width: 270,
             p: 3,
             display: "flex",
             flexDirection: "column",
-            gap: 1,
+            gap: 1.5,
           }}
         >
           <Typography
+            component={NavLink}
+            to="/"
+            onClick={closeDrawer}
             variant="h6"
             sx={{
               color: "primary.main",
-              fontWeight: "bold",
-              mb: 3,
+              fontWeight: 800,
+              fontSize: "26px",
+              letterSpacing: "1px",
+              textDecoration: "none",
+              mb: 2,
             }}
           >
             NEXORA
           </Typography>
 
+          {/* Mobile Search */}
+
+          <TextField
+            fullWidth
+            size="small"
+            placeholder={t("nav.search")}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                handleSearch();
+                closeDrawer();
+              }
+            }}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <IconButton
+                      size="small"
+                      aria-label={t("nav.search")}
+                      onClick={() => {
+                        handleSearch();
+                        closeDrawer();
+                      }}
+                    >
+                      <SearchIcon sx={{ fontSize: 20 }} />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              },
+            }}
+            sx={{
+              mb: 2,
+              "& .MuiOutlinedInput-root": {
+                bgcolor: "action.hover",
+                borderRadius: 2,
+              },
+            }}
+          />
+
           <Button
             component={NavLink}
             to="/"
+            end
             onClick={closeDrawer}
             fullWidth
             sx={{
@@ -348,8 +512,8 @@ export default function Navbar() {
               >
                 <Avatar
                   sx={{
-                    width: 30,
-                    height: 30,
+                    width: 34,
+                    height: 34,
                     bgcolor: "secondary.main",
                     color: "primary.main",
                     fontSize: "14px",
@@ -380,11 +544,14 @@ export default function Navbar() {
               component={NavLink}
               to="/login"
               onClick={closeDrawer}
+              variant="contained"
+              disableElevation
               fullWidth
               sx={{
-                justifyContent: "flex-start",
                 textTransform: "none",
-                color: "primary.main",
+                fontWeight: 600,
+                borderRadius: 2,
+                py: 1.2,
                 mt: 2,
               }}
             >

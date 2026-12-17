@@ -27,12 +27,36 @@ export default function ProductCard({ product }) {
         backgroundImage: "none",
         position: "relative",
         height: "100%",
+        borderRadius: 3,
+        border: "1px solid",
+        borderColor: "divider",
+        boxShadow: "none",
+        transition: "all 0.3s ease",
+
+        "&:hover": {
+          borderColor: "primary.main",
+          transform: "translateY(-4px)",
+          boxShadow: 2,
+        },
+
+        "&:hover .product-image": {
+          transform: "scale(1.05)",
+        },
       }}
     >
       <CardActionArea
         component={Link}
         to={`/products/${product.id}`}
+        sx={{
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "stretch",
+          justifyContent: "flex-start",
+        }}
       >
+
+        {/* Discount */}
 
         {product.discount > 0 && (
           <Chip
@@ -41,72 +65,132 @@ export default function ProductCard({ product }) {
             size="small"
             sx={{
               position: "absolute",
-              top: 10,
-              right: 10,
+              top: 12,
+              insetInlineEnd: 12,
               zIndex: 1,
+              fontSize: 12,
+              fontWeight: 600,
+              height: 24,
+              borderRadius: 1.5,
             }}
           />
         )}
 
-        <CardMedia
-          component="img"
-          image={product.image}
-          alt={product.name}
+        {/* Product Image */}
+
+        <Box
           sx={{
-            height: 220,
-            objectFit: "contain",
+            overflow: "hidden",
+            bgcolor: "#FFFFFF",
             p: 2,
           }}
-        />
+        >
+          <CardMedia
+            className="product-image"
+            component="img"
+            image={product.image}
+            alt={product.name}
+            sx={{
+              width: "100%",
+              height: { xs: 150, sm: 180, md: 210 },
+              objectFit: "contain",
+              transition: "transform 0.3s ease",
+            }}
+          />
+        </Box>
 
-        <CardContent>
+        {/* Product Content */}
 
-          <Typography color="text.primary">
+        <CardContent
+          sx={{
+            p: 2,
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            gap: 1.5,
+
+            "&:last-child": {
+              pb: 2,
+            },
+          }}
+        >
+
+          {/* Product Name */}
+
+          <Typography
+            color="text.primary"
+            sx={{
+              fontSize: { xs: 14, md: 15 },
+              fontWeight: 600,
+              lineHeight: 1.5,
+              minHeight: 45,
+              display: "-webkit-box",
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+            }}
+          >
             {product.name}
           </Typography>
+
+          {/* Rating */}
 
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: 1,
-              my: 1,
+              gap: 0.75,
+              flexWrap: "wrap",
             }}
           >
             <Rating
               value={product.rate ?? product.Rating ?? 0}
               precision={0.5}
+              size="small"
               readOnly
             />
 
             <Typography
-              variant="body2"
               color="text.secondary"
+              sx={{ fontSize: 12 }}
             >
               ({product.reviewsCount ?? 0})
             </Typography>
           </Box>
 
+          {/* Product Price */}
+
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
+              flexWrap: "wrap",
               gap: 1,
+              mt: "auto",
             }}
           >
-            <Typography variant="h6" color="primary">
+            <Typography
+              color="primary.main"
+              sx={{
+                fontSize: { xs: 17, md: 20 },
+                fontWeight: 700,
+              }}
+            >
               {formatPrice(product.finalPrice ?? product.price)}
             </Typography>
 
             {product.discount > 0 &&
               product.finalPrice != null && (
-              <Typography
-                color="text.secondary"
-                sx={{ textDecoration: "line-through" }}
-              >
-                {formatPrice(product.price)}
-              </Typography>
-            )}
+                <Typography
+                  color="text.secondary"
+                  sx={{
+                    fontSize: 13,
+                    textDecoration: "line-through",
+                  }}
+                >
+                  {formatPrice(product.price)}
+                </Typography>
+              )}
 
           </Box>
 

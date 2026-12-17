@@ -18,7 +18,6 @@ export default function Footer() {
 
         <Grid container spacing={4}>
 
-          {/* Logo */}
           <Grid size={{ xs: 12, sm: 6, md: 4 }}>
 
             <Typography
@@ -36,7 +35,6 @@ export default function Footer() {
 
           </Grid>
 
-          {/* Categories */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
 
             <Typography fontWeight="bold" sx={{ mb: 2 }}>
@@ -69,7 +67,6 @@ export default function Footer() {
 
           </Grid>
 
-          {/* Quick Links */}
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
 
             <Typography fontWeight="bold" sx={{ mb: 2 }}>
@@ -102,7 +99,6 @@ export default function Footer() {
 
           </Grid>
 
-          {/* Contact */}
           <Grid size={{ xs: 12, sm: 6, md: 2 }}>
 
             <Typography fontWeight="bold" sx={{ mb: 2 }}>
